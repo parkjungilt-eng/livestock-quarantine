@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aegisfarm-kr",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aegisfarm-db",
+      "database_id": "6b2e8fb9-4e27-4c99-a132-437b8c3cbb74"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "DEMO_DATA": "true"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

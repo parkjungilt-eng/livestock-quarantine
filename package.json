@@ -1,0 +1,16 @@
+{
+  "name": "aegisfarm-kr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create aegisfarm-db",
+    "db:seed:local": "wrangler d1 execute aegisfarm-db --local --file=./schema.sql && wrangler d1 execute aegisfarm-db --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute aegisfarm-db --remote --yes --file=./schema.sql && wrangler d1 execute aegisfarm-db --remote --yes --file=./seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}

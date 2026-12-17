@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7"><title>AegisFarm KR · 관리자</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./admin.css">
+</head>
+<body class="admin-body">
+  <header class="topbar admin-topbar"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 34 9v10c0 9-5.8 14.4-14 18C11.8 33.4 6 28 6 19V9l14-6Z"/><path d="M12 19c3-5 13-5 16 0M14 22v4m12-4v4M17 16v1m6-1v1"/></svg></span><span><strong>AegisFarm</strong><small>ADMIN CONSOLE</small></span></a><div class="admin-nav"><span class="admin-lock">🔒 제한된 관리자 영역</span><a class="button button-dark" href="./">대시보드로 돌아가기 <span>↗</span></a></div></header>
+  <main class="wrap admin-main">
+    <div class="admin-title"><div class="eyebrow"><span class="eyebrow-line"></span> OPERATIONS CONSOLE</div><h1>데이터와 수집 <em>이력 관리</em></h1><p>서버 인증 후 최신 자료를 확인하고 수집 작업을 실행합니다.</p></div>
+    <section class="admin-login panel" id="login-panel"><div class="login-art"><span>AF</span></div><div class="login-copy"><span class="form-step">SECURE ADMIN ACCESS</span><h2>관리자 인증</h2><p>관리자 비밀번호는 Cloudflare <code>ADMIN_PASSWORD</code> secret과 일치해야 합니다.</p><form id="admin-login-form"><label class="field"><span>관리자 비밀번호</span><input id="admin-password" type="password" autocomplete="current-password" required placeholder="14자 이상으로 설정된 비밀번호"></label><button class="button button-primary" type="submit">로그인 <span>→</span></button><div id="login-message" class="admin-message" role="status"></div></form></div></section>
+    <section id="admin-content" class="hidden">
+      <div class="admin-toolbar"><div><span class="admin-session"><i></i> 인증된 세션</span><span class="session-expiry">4시간 후 만료</span></div><div class="admin-toolbar-actions"><button id="refresh-overview" class="button button-light">새로고침 ↻</button><button id="logout-admin" class="button button-light">로그아웃</button></div></div>
+      <div class="admin-metrics"><article class="admin-stat"><small>고유 시군</small><strong id="admin-region-count">—</strong><span id="admin-demo-count">—</span></article><article class="admin-stat"><small>시나리오 기록</small><strong id="admin-simulation-count">—</strong><span>최근 30건 표시</span></article><article class="admin-stat"><small>데이터 수집</small><strong id="admin-ingestion-count">—</strong><span>최근 30건 표시</span></article><article class="admin-stat"><small>기상 스냅샷</small><strong id="admin-weather-count">—</strong><span>최근 수집분</span></article></div>
+      <section class="admin-actions panel"><div class="panel-heading"><div><div class="eyebrow">MAINTENANCE</div><h3>데이터 유지관리</h3></div></div><div class="action-cards"><article><div class="action-icon">↻</div><div><b>데모 시드 재적재</b><p>초기 시연용 42개 행만 다시 적재합니다. 실제 적재 데이터는 삭제하지 않습니다.</p></div><button id="reseed-demo" class="button button-light">재적재</button></article><article><div class="action-icon green">◌</div><div><b>기상·대기질 수집</b><p>좌표가 있는 지역의 현재 날씨와 PM10/PM2.5 참고값을 저장합니다.</p></div><button id="collect-weather" class="button button-primary">수집 시작</button></article></div><div id="admin-action-message" class="admin-message" role="status"></div></section>
+      <section class="admin-table-card panel"><div class="panel-heading"><div><div class="eyebrow">INVENTORY</div><h3>지역 가축 현황</h3></div><span class="mini-tag">최신 우선 자료</span></div><div class="table-scroll"><table><thead><tr><th>시도</th><th>시군</th><th>한우 농가</th><th>한우 두수</th><th>육우 농가</th><th>육우 두수</th><th>기준월</th><th>출처 / 품질</th></tr></thead><tbody id="regions-table"></tbody></table></div></section>
+      <div class="admin-two-tables"><section class="admin-table-card panel"><div class="panel-heading"><div><div class="eyebrow">INGESTION HISTORY</div><h3>수집 이력</h3></div></div><div class="table-scroll"><table><thead><tr><th>시각</th><th>종류</th><th>행 / 지역</th><th>상태</th><th>메시지</th></tr></thead><tbody id="ingestions-table"></tbody></table></div></section><section class="admin-table-card panel"><div class="panel-heading"><div><div class="eyebrow">SCENARIO HISTORY</div><h3>시나리오 이력</h3></div></div><div class="table-scroll"><table><thead><tr><th>시각</th><th>질병</th><th>대상</th><th>발생 농가</th><th>살처분 / 접종</th></tr></thead><tbody id="simulations-table"></tbody></table></div></section></div>
+      <section class="admin-table-card panel"><div class="panel-heading"><div><div class="eyebrow">WEATHER SNAPSHOTS</div><h3>기상·대기질 스냅샷</h3></div><span class="mini-tag">Open-Meteo / CAMS</span></div><div class="table-scroll"><table><thead><tr><th>수집 시각</th><th>지역 ID</th><th>기온</th><th>강수</th><th>풍속</th><th>PM10</th><th>PM2.5</th></tr></thead><tbody id="weather-table"></tbody></table></div></section>
+      <p class="admin-caution">이 화면은 시연·운영지원용 기록 뷰어입니다. 입력자료와 모든 산출값은 원본 출처 및 기준일을 검토한 뒤 사용하세요.</p>
+    </section>
+  </main>
+  <script src="./admin.js" type="module"></script>
+</body>
+</html>
